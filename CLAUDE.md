@@ -31,7 +31,7 @@ Prefer inline Tailwind utility classes over Vue 3 `<style scoped>` blocks whenev
 
 ```html
 <!-- Preferred: Inline Tailwind classes -->
-<button class="bg-primary hover:bg-primary/80 rounded-lg px-4 py-2 text-white">Submit</button>
+<button class="rounded-lg bg-primary px-4 py-2 text-white hover:bg-primary/80">Submit</button>
 
 <!-- Avoid: Scoped styles -->
 <style scoped>
@@ -112,7 +112,7 @@ When semantic theme colors are defined in the project's CSS using `@theme`, pref
 
 ```html
 <!-- Preferred: Use semantic theme colors -->
-<button class="bg-primary hover:bg-primary/80 text-white">Submit</button>
+<button class="bg-primary text-white hover:bg-primary/80">Submit</button>
 <span class="text-secondary">Highlighted text</span>
 
 <!-- Avoid: Hardcoded colors when theme colors exist -->
