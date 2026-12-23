@@ -22,10 +22,8 @@ fi
 
 # Step 2: Lint (only for JS/TS/Vue files)
 if [[ "$FILE_PATH" =~ \.(js|jsx|ts|tsx|vue)$ ]]; then
-  LINT_OUTPUT=$(npx oxlint "$FILE_PATH" 2>&1)
-
-  # Check if there are any actual errors or warnings (non-zero counts)
-  if echo "$LINT_OUTPUT" | grep -qE "Found [1-9][0-9]* (warning|error)"; then
+  # --deny-warnings makes warnings exit non-zero too, so we don't depend on the output format
+  if ! LINT_OUTPUT=$(npx oxlint --deny-warnings "$FILE_PATH" 2>&1); then
     # Escape the output for JSON
     ESCAPED_OUTPUT=$(echo "$LINT_OUTPUT" | jq -Rs .)
 
